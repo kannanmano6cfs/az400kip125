@@ -26,11 +26,23 @@ stages:
         projects: '**/*.sln'
     
     - task: DotNetCoreCLI@2
-      displayName: Test
+      displayName: Unit_Test
       inputs:
         command: 'test'
         projects: 'tests/UnitTests/*.csproj'
-    
+
+    - task: DotNetCoreCLI@2
+      displayName: Functional_Test
+      inputs:
+        command: 'test'
+        projects: 'tests/FunctionalTests/*.csproj'
+
+    - task: DotNetCoreCLI@2
+      displayName: Integration_Test
+      inputs:
+        command: 'test'
+        projects: 'tests/IntegrationTests/*.csproj'
+        
     - task: DotNetCoreCLI@2
       displayName: Publish
       inputs:
